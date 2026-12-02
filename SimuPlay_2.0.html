@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SimuPlay — Simulate • Play • Learn</title>
+<style>
+:root{--navy:#102f50;--teal:#168d9b;--gold:#f2b84b;--ink:#203449;--muted:#6d7d8d;--bg:#f3f7fa;--white:#fff;--line:#e3ebf1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a26;--white:#162536;--ink:#e3edf5;--line:#2a3f52;--muted:#9bb0c0}}
+:root[data-theme="dark"]{--bg:#0e1a26;--white:#162536;--ink:#e3edf5;--line:#2a3f52;--muted:#9bb0c0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
+.sidebar{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brandmark{width:43px;height:43px;border-radius:14px;background:#fff;color:var(--teal);display:grid;place-items:center;font-size:23px;font-weight:900}.brand strong{font-size:21px}.brand small{display:block;color:#b9d8e5;font-size:10px;letter-spacing:1.2px}
+.navlabel{color:#9bb8ca;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 12px;margin:8px 0 2px}
+nav{display:grid;gap:5px}nav button{display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:#d7e5ee;padding:11px 12px;border-radius:10px;font-weight:600}nav button:hover,nav button.active{background:#24516f;color:#fff}nav .ico{width:21px;text-align:center;font-size:17px}
+.sidefoot{margin-top:auto;border-top:1px solid #31516b;padding:16px 8px;color:#c0d2df;font-size:12px}
+main{min-width:0}.topbar{height:72px;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.search{width:min(360px,42vw);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 13px;display:flex;gap:8px}.search input{border:0;outline:0;background:transparent;width:100%;color:var(--ink)}
+.topright{display:flex;align-items:center;gap:15px}.pill{background:#e9f6f5;color:#13747e;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800}.avatar{width:36px;height:36px;background:#e5eff5;color:var(--navy);border-radius:50%;display:grid;place-items:center;font-weight:800}
+.content{max-width:1450px;margin:auto;padding:30px 32px 60px}.welcome{background:linear-gradient(115deg,#102f50,#17677b);border-radius:20px;padding:30px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative}.welcome:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff22;border-radius:50%;right:8%;top:-100px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08}.welcome h1{font-size:30px;line-height:1.15;margin:8px 0}.welcome p{color:#d3e6ee;max-width:560px;margin:8px 0 18px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#a9dfe0}
+.btn{background:var(--teal);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700}.btn:hover{filter:brightness(.95)}.btn.gold{background:var(--gold);color:#27394b}.btn.light{background:#edf5f7;color:#17677b}.btn.outline{background:var(--white);border:1px solid var(--line);color:var(--ink)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:28px 0 13px;gap:12px}.sectionhead h2{margin:0;font-size:19px}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.stat,.card{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:17px}.stat{display:flex;gap:12px;align-items:center}.staticon{width:42px;height:42px;border-radius:12px;background:#eaf5f6;display:grid;place-items:center;font-size:20px}.stat strong{display:block;font-size:21px}.stat span{font-size:12px;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:18px;transition:.18s}.tile:hover{transform:translateY(-2px);box-shadow:0 9px 24px #163b5518}.tileicon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;font-size:22px;margin-bottom:12px}.tile h3{margin:0 0 5px;font-size:16px}.tile p{margin:0 0 13px;color:var(--muted);font-size:13px}.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf5f7;color:#267480;font-size:11px;font-weight:800}
+.page{display:none}.page.active{display:block}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.filters select,.field{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--white);color:var(--ink)}
+.activity{display:flex;gap:14px;align-items:center}.activity .tileicon{flex:none;margin:0}.activity .grow{flex:1}.activity small{color:var(--muted)}
+.progress{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--teal);border-radius:20px;transition:width .4s}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:20px}.panel h3{margin:0 0 10px}.muted{color:var(--muted)}.notice{background:#fff8e8;border:1px solid #f6e5bd;color:#75551a;border-radius:12px;padding:13px;font-size:13px;margin:14px 0}
+.faq details{padding:14px 0;border-bottom:1px solid var(--line)}.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
+.chat{height:310px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:85%;padding:10px 12px;border-radius:12px;background:#e8f2f5;color:#203449;font-size:13px}.bubble.me{align-self:flex-end;background:#dff3ed}.chatrow{display:flex;gap:8px;margin:10px 0}.chatrow input,.modal input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;background:var(--white);color:var(--ink)}
+footer{padding:24px 32px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modalback{display:none;position:fixed;inset:0;background:#102f5099;z-index:20;align-items:center;justify-content:center;padding:20px}.modalback.show{display:flex}.modal{background:var(--white);border-radius:17px;padding:24px;max-width:520px;width:100%;max-height:85vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.modalhead h3{margin:0}.close{background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px}
+textarea{font:inherit}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{background:var(--white);border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:10px;font-weight:700}.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}.tp{display:none}.tp.on{display:block}.flow{display:flex;gap:8px;flex-wrap:wrap}.flow div{flex:1;min-width:130px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;text-align:center;color:var(--muted)}.flow b{display:block;font-size:13px;color:var(--ink)}.bar{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12px;margin:7px 0}.bar .t{background:var(--line);border-radius:10px;overflow:hidden;display:block}.bar i{display:block;height:10px;border-radius:10px;background:var(--teal)}.modal label,.frm label{display:block;font-size:12px;font-weight:700;margin:10px 0 3px}.qrow{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--bg)}.brandmark img{width:100%;height:100%;object-fit:contain;border-radius:14px}.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.opt.ok{background:#d9f3e8;border-color:#16845e;color:#0d5a3f}.opt.bad{background:#fde3e3;border-color:#d44;color:#8a1f1f}
+@media(max-width:950px){.app{grid-template-columns:75px 1fr}.sidebar{padding:20px 9px}.brand{justify-content:center;padding:0}.brandtext,.navlabel,.navtext,.sidefoot{display:none}nav button{justify-content:center;padding:12px 5px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.app{display:block}.sidebar{position:fixed;z-index:10;bottom:0;left:0;right:0;height:calc(65px + env(safe-area-inset-bottom,0px));padding:6px 8px env(safe-area-inset-bottom,0px);display:block}.brand,.navlabel,.sidefoot{display:none}nav{display:flex;justify-content:flex-start;overflow-x:auto;gap:4px}nav button{display:grid;gap:1px;justify-items:center;font-size:9px;padding:5px 9px;min-width:62px;flex:none}nav .ico{font-size:18px}.navtext{display:block}.topbar{height:60px;padding:0 14px}.content{padding:18px 14px 100px}.welcome{padding:23px 19px}.welcome h1{font-size:25px}.welcome>div:last-child{display:none}.stats{gap:8px}.stat{padding:12px}.grid3,.grid2{grid-template-columns:1fr}.search{width:52vw}.topright .pill{display:none}footer{padding:18px 14px 100px}}
+
+/* SimuPlay 2.0 enhancements */
+#leaderboard .rankrow,#classRecords .recordrow{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}
+#leaderboard .rankrow:last-child,#classRecords .recordrow:last-child{border-bottom:0}
+.ranknum{width:30px;height:30px;border-radius:10px;background:#eaf5f6;color:#17677b;display:grid;place-items:center;font-weight:800}
+.small-note{font-size:12px;color:var(--muted)}
+@media(max-width:650px){.topright{gap:7px}.topright .btn{padding:8px 10px;font-size:12px}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark" id="logo">S</div><div class="brandtext"><strong>SimuPlay</strong><small>SIMULATE • PLAY • LEARN</small></div></div>
+ <div><div class="navlabel">MENU UTAMA</div><nav id="nav">
+ <button class="active" data-page="home"><span class="ico">⌂</span><span class="navtext">Utama</span></button>
+ <button data-page="simulation"><span class="ico">◉</span><span class="navtext">Simulation Lab</span></button>
+ <button data-page="games"><span class="ico">🎮</span><span class="navtext">Game Zone</span></button>
+ <button data-page="notes"><span class="ico">▤</span><span class="navtext">Nota Digital</span></button>
+ <button data-page="exam"><span class="ico">✓</span><span class="navtext">Exam Centre</span></button>
+ <button data-page="progress"><span class="ico">▥</span><span class="navtext">Pelajar</span></button>
+ <button data-page="teacher"><span class="ico">♙</span><span class="navtext">Teacher Studio</span></button>
+ <button data-page="inbox"><span class="ico">✉</span><span class="navtext">Inbox</span></button>
+ <button data-page="help"><span class="ico">☏</span><span class="navtext">Help Centre</span></button>
+ <button data-page="about"><span class="ico">ⓘ</span><span class="navtext">Maklumat</span></button>
+ </nav></div>
+ <div class="sidefoot">Platform pembelajaran digital<br>Prototype demonstrasi • v1.0</div>
+</aside>
+<main>
+<header class="topbar"><div class="search">⌕ <input id="search" placeholder="Cari nota, subjek atau aktiviti..."></div><div class="topright"><span class="pill">TINGKATAN 1–5</span><button class="btn light" id="langToggle" onclick="toggleLanguage()">EN</button><button class="outline btn" id="loginBtn" onclick="showModal('login')">Log masuk</button><div class="avatar">SP</div></div></header>
+<div class="content">
+<section class="page active" id="home">
+ <div class="welcome"><div style="position:relative;z-index:1"><div class="eyebrow" id="innov">SELAMAT DATANG KE SIMUPLAY</div><h1>Belajar melalui pengalaman.<br>Teroka ilmu dengan permainan.</h1><p>Platform pembelajaran interaktif yang menggabungkan simulasi dan permainan untuk menjadikan pembelajaran lebih bermakna.</p><button class="btn gold" onclick="go('simulation')">Teroka aktiviti →</button></div><div style="font-size:90px;position:relative;z-index:1">📚</div></div>
+ <div class="stats"><div class="stat"><div class="staticon">🧪</div><div><strong>SBL</strong><span>Simulasi interaktif</span></div></div><div class="stat"><div class="staticon">🎮</div><div><strong>GBL</strong><span>Permainan pendidikan</span></div></div><div class="stat"><div class="staticon">📘</div><div><strong>5</strong><span>Tingkatan disokong</span></div></div><div class="stat"><div class="staticon">🌐</div><div><strong>1</strong><span>Platform bersepadu</span></div></div></div>
+ <div class="sectionhead"><div><h2>Tiga inovasi utama</h2><p>Teras SimuPlay: SBL + GBL + AI.</p></div></div><div class="grid3"><div class="tile" onclick="go('teacher')"><div class="tileicon" style="background:#e4f4f3">🛠️</div><h3>Teacher Simulation Studio</h3><p>Guru pilih simulasi sedia ada atau bina sendiri.</p><span class="tag">GURU</span></div><div class="tile" onclick="go('teacher');tab('tAI')"><div class="tileicon" style="background:#fff1d9">🤖</div><h3>AI Video Assessment</h3><p>Penilaian video dan simulasi ikut skema guru.</p><span class="tag">AI</span></div><div class="tile" onclick="go('teacher');tab('tBloom')"><div class="tileicon" style="background:#eee9fb">📊</div><h3>Bloom Analytics</h3><p>Graf perkembangan enam aras kognitif.</p><span class="tag">ANALITIK</span></div></div><div class="sectionhead"><div><h2>Aliran SimuPlay</h2></div></div><div class="flow"><div><b>Teacher Studio</b>Pilih atau bina simulasi</div><div><b>Tugasan</b>Video atau interaktif</div><div><b>AI Assessment</b>Ikut skema guru</div><div><b>Bloom Analytics</b>Graf 6 aras</div><div><b>Guru sahkan</b>Markah akhir</div></div><div class="sectionhead"><div><h2>Teroka SimuPlay</h2><p>Pilih ruang pembelajaran yang ingin diterokai.</p></div></div>
+ <div class="grid3">
+  <div class="tile" onclick="go('simulation')"><div class="tileicon" style="background:#e4f4f3">🧪</div><h3>Simulation Lab</h3><p>Alami situasi pembelajaran melalui simulasi maya.</p><span class="tag">SBL</span></div>
+  <div class="tile" onclick="go('games')"><div class="tileicon" style="background:#fff1d9">🎮</div><h3>Game Zone</h3><p>Cabaran, kuiz dan permainan untuk mengukuhkan ilmu.</p><span class="tag">GBL</span></div>
+  <div class="tile" onclick="go('notes')"><div class="tileicon" style="background:#eee9fb">📚</div><h3>Digital Notes</h3><p>Rujukan pembelajaran mengikut subjek dan tingkatan.</p><span class="tag">RUJUKAN</span></div>
+ </div>
+ <div class="sectionhead"><div><h2>Aktiviti pilihan</h2><p>Contoh kandungan demonstrasi SimuPlay.</p></div><button class="btn light" onclick="go('simulation')">Lihat semua</button></div>
+ <div class="grid2"><div class="tile activity"><div class="tileicon" style="background:#e6f4f4">🏛️</div><div class="grow"><h3>Teroka Tamadun Yunani</h3><small>Sejarah • Tingkatan 1–2 • Simulasi</small></div><span class="tag">SBL</span></div><div class="tile activity"><div class="tileicon" style="background:#fff1db">🧠</div><div class="grow"><h3>Cabaran Minda Matematik</h3><small>Matematik • Tingkatan 1–3 • Kuiz</small></div><span class="tag">GBL</span></div></div>
+</section>
+<section class="page" id="simulation"><div class="sectionhead"><div><h2>Simulation Lab</h2><p>Belajar dengan meneroka situasi dan pengalaman simulasi.</p></div><span class="tag">SIMULATION-BASED LEARNING</span></div><div class="filters"><select><option>Semua tingkatan</option><option>Tingkatan 1</option><option>Tingkatan 2</option><option>Tingkatan 3</option><option>Tingkatan 4</option><option>Tingkatan 5</option></select><select><option>Semua subjek</option><option>Sejarah</option><option>Sains</option><option>Matematik</option></select></div><div class="grid2">
+<div class="tile"><div class="tileicon" style="background:#e4f4f3">🏛️</div><h3>Simulasi Tamadun Yunani</h3><p>Teroka kehidupan masyarakat, pemerintahan dan sumbangan Tamadun Yunani melalui aktiviti berasaskan situasi.</p><span class="tag">Sejarah</span> <button class="btn" style="float:right" onclick="showModal('greek')">Mula simulasi</button></div>
+<div class="tile"><div class="tileicon" style="background:#e9f0ff">🔬</div><h3>Makmal Sains Maya</h3><p>Kenali konsep sains melalui pemerhatian, pilihan dan maklum balas dalam aktiviti simulasi.</p><span class="tag">Sains</span> <button class="btn" style="float:right" onclick="showModal('science')">Teroka</button></div>
+<div class="tile"><div class="tileicon" style="background:#fff1d9">📈</div><h3>Simulasi Graf Matematik</h3><p>Kenal pasti hubungan pemboleh ubah dan tafsir paparan graf.</p><span class="tag">Matematik</span> <button class="btn" style="float:right" onclick="showModal('math')">Teroka</button></div>
+<div class="tile"><div class="tileicon" style="background:#f0eafb">🌏</div><h3>Cabaran Geografi</h3><p>Teroka bentuk muka bumi, sumber dan persekitaran melalui situasi pembelajaran.</p><span class="tag">Geografi</span> <button class="btn" style="float:right" onclick="showModal('geo')">Teroka</button></div></div><div class="notice">Nota: Aktiviti di atas ialah contoh demonstrasi. Kandungan simulasi penuh perlu dibangunkan dan disemak mengikut DSKP serta tahap murid.</div></section>
+<section class="page" id="games"><div class="sectionhead"><div><h2>Game Zone</h2><p>Belajar sambil bermain melalui cabaran pendidikan.</p></div><span class="tag">GAME-BASED LEARNING</span></div><div class="grid3"><div class="tile"><div class="tileicon" style="background:#fff1d9">⚡</div><h3>Kuiz Pantas</h3><p>Uji kefahaman dengan soalan pilihan jawapan.</p><button class="btn" onclick="startQuiz()">Main sekarang</button></div><div class="tile"><div class="tileicon" style="background:#e7f4ef">🧩</div><h3>Misi Susun Fakta</h3><p>Susun maklumat mengikut urutan yang betul.</p><button class="btn" onclick="showModal('mission')">Lihat misi</button></div><div class="tile"><div class="tileicon" style="background:#eee9fb">🏆</div><h3>Koleksi Lencana</h3><p>Kumpulkan pencapaian melalui aktiviti pembelajaran.</p><button class="btn" onclick="go('progress')">Lihat pencapaian</button></div></div></section>
+<section class="page" id="notes"><div class="sectionhead"><div><h2>Digital Notes</h2><p>Pusat nota dan bahan rujukan mengikut mata pelajaran.</p></div></div><div class="filters"><select id="nLevel" onchange="renderNotes()"><option>Semua tingkatan</option><option>Tingkatan 1</option><option>Tingkatan 2</option><option>Tingkatan 3</option><option>Tingkatan 4</option><option>Tingkatan 5</option></select><select id="nSubj" onchange="renderNotes()"><option>Semua mata pelajaran</option><option>Bahasa Melayu</option><option>Bahasa Inggeris</option><option>Matematik</option><option>Sains</option><option>Sejarah</option><option>Geografi</option></select></div><div class="grid3" id="notesGrid"></div><div class="notice">Nota contoh disediakan sebagai struktur katalog. Guru atau pentadbir boleh menambah bahan sebenar selepas sistem pengurusan kandungan disambungkan.</div></section>
+<section class="page" id="exam"><div class="sectionhead"><div><h2>Exam Centre</h2><p>Ruang latihan, ulang kaji dan penilaian kendiri.</p></div></div><div class="grid2"><div class="panel"><h3>Latihan mengikut topik</h3><p class="muted">Pilih subjek dan tahap untuk mencari latihan yang sesuai.</p><select class="field" style="width:100%;margin:6px 0"><option>Pilih tingkatan</option><option>Tingkatan 1</option><option>Tingkatan 2</option><option>Tingkatan 3</option><option>Tingkatan 4</option><option>Tingkatan 5</option></select><select class="field" style="width:100%;margin:6px 0 12px"><option>Pilih mata pelajaran</option><option>Sejarah</option><option>Matematik</option><option>Sains</option><option>Bahasa Melayu</option></select><button class="btn" onclick="startQuiz()">Mulakan latihan contoh</button></div><div class="panel"><h3>Persediaan peperiksaan</h3><p class="muted">Rancang ulang kaji secara berperingkat.</p><ul><li>Latihan topikal</li><li>Kuiz pengukuhan</li><li>Semakan jawapan</li><li>Refleksi pembelajaran</li></ul></div></div></section>
+<section class="page" id="progress"><div class="sectionhead"><div><h2>Dashboard Pelajar</h2><p>Tugasan, kemajuan dan graf Bloom pelajar.</p></div></div><div class="grid2"><div class="panel"><h3>Ringkasan pencapaian</h3><div class="stat"><div class="staticon">⭐</div><div><strong id="points">0 mata</strong><span>Mata demo terkumpul</span></div></div><p>Aktiviti diselesaikan</p><div class="progress"><i id="progressbar" style="width:15%"></i></div><small class="muted">Kemajuan demonstrasi — data tidak disimpan ke akaun.</small></div><div class="panel"><h3>Tugasan daripada guru</h3><div id="stAsg"></div></div><div class="panel"><h3>Graf Taksonomi Bloom saya</h3><div id="sb"></div></div><div class="panel"><h3>Lencana pembelajaran</h3><p>🏅 Penjelajah Ilmu</p><p>🎯 Peserta Aktif</p><p>🧩 Penyelesai Cabaran</p><small class="muted">Lencana contoh untuk reka bentuk sistem ganjaran.</small></div></div></section>
+<section class="page" id="teacher"><div class="sectionhead"><div><h2>Teacher Simulation Studio</h2><p>Pilih simulasi sedia ada atau bina simulasi sendiri.</p></div><span class="tag">INOVASI UTAMA</span></div>
+<div class="tabs" id="ttabs"><button class="on" onclick="tab('tLib')">📚 Simulation Library</button><button onclick="tab('tBuild')">🛠️ My Simulation Builder</button><button onclick="tab('tAI')">🤖 Penilaian AI</button><button onclick="tab('tBloom')">📊 Analitik Bloom</button></div>
+<div class="tp on" id="tLib"><div class="filters"><select id="lSubj" onchange="renderLib()"><option>Semua subjek</option><option>Sejarah</option><option>Sains</option><option>Matematik</option><option>Geografi</option><option>Bahasa Inggeris</option><option>Ekonomi</option></select></div><div class="grid2" id="libGrid"></div><h3 style="margin-top:22px">Tugasan diberikan</h3><div class="panel" id="tAsg"></div></div>
+<div class="tp" id="tBuild"><div class="panel frm"><h3>Bina simulasi baharu</h3><label>Tajuk simulasi</label><input id="bT" class="field" style="width:100%" placeholder="Cth: Pasaran Pagi Kampung"><div class="grid2"><div><label>Subjek</label><select id="bS" class="field" style="width:100%"><option>Sejarah</option><option>Sains</option><option>Matematik</option><option>Geografi</option><option>Bahasa Melayu</option><option>Bahasa Inggeris</option></select></div><div><label>Tingkatan</label><select id="bF" class="field" style="width:100%"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><div><label>Aras Taksonomi Bloom</label><select id="bB" class="field" style="width:100%"></select></div><div><label>Jenis tugasan</label><select id="bM" class="field" style="width:100%"><option>Simulasi interaktif</option><option>Video</option></select></div></div><label>Objektif pembelajaran</label><textarea id="bO" class="field" rows="2" style="width:100%"></textarea><label>Arahan / situasi simulasi</label><textarea id="bI" class="field" rows="3" style="width:100%"></textarea><label>Soalan, pilihan jawapan dan markah</label><div id="bq"></div><button class="btn light" onclick="addQ()">+ Tambah soalan</button> <span class="muted">Jumlah markah: <b id="bTot">0</b></span><label>Skema pemarkahan untuk AI (satu kriteria sebaris)</label><textarea id="bR" class="field" rows="3" style="width:100%" placeholder="Cth: Menyatakan dua ciri demokrasi Athens"></textarea><p><button class="btn" onclick="saveSim()">Simpan simulasi</button></p></div><h3 style="margin-top:22px">Simulasi saya</h3><div class="grid2" id="myGrid"></div></div>
+<div class="tp" id="tAI"><div class="notice">AI hanya mencadangkan markah berdasarkan skema guru. Markah akhir disahkan oleh guru.</div><div id="aiList"></div></div>
+<div class="tp" id="tBloom"><div class="grid2"><div class="panel"><h3>Prestasi kelas mengikut aras Bloom</h3><div id="tb"></div></div><div class="panel"><h3>Ringkasan</h3><p class="muted">Kelas kuat pada aras Mengingat dan Memahami. Aras Menilai dan Mencipta perlu diperkukuh melalui simulasi berasaskan projek.</p><small class="muted">Data contoh demonstrasi.</small></div></div></div>
+<div class="sectionhead"><div><h2>Rekod kelas</h2><p>Ringkasan tugasan yang diberikan dalam sesi pelayar ini.</p></div><span class="tag">REKOD DEMO</span></div><div class="panel" id="classRecords"></div><div class="notice">Mod simpanan demo: data disimpan pada pelayar/peranti ini sahaja. Akaun sebenar, perkongsian antara peranti, pangkalan data awan dan penilaian AI memerlukan backend yang dikonfigurasi secara berasingan.</div></section>
+<section class="page" id="inbox"><div class="sectionhead"><div><h2>Inbox &amp; Notifications</h2><p>Makluman dan komunikasi platform.</p></div><button class="btn light" onclick="alert('Semua notifikasi demo telah ditandakan dibaca.')">Tandakan dibaca</button></div><div class="panel"><div class="activity"><div class="tileicon" style="background:#e4f4f3">📢</div><div class="grow"><b>Selamat datang ke SimuPlay</b><br><small>Notifikasi sistem • Contoh</small><p class="muted">Terokai Simulation Lab dan Game Zone untuk mencuba aktiviti pembelajaran.</p></div></div><hr style="border:0;border-top:1px solid var(--line)"><div class="activity"><div class="tileicon" style="background:#fff1d9">📝</div><div class="grow"><b>Peringatan latihan</b><br><small>Pengumuman • Contoh</small><p class="muted">Semak latihan dan nota mengikut topik yang sedang dipelajari.</p></div></div></div></section>
+<section class="page" id="help"><div class="sectionhead"><div><h2>Help Centre</h2><p>Pusat bantuan dan pertanyaan pengguna.</p></div><span class="tag">DEMO CHATBOT</span></div><div class="grid2"><div class="panel"><h3>🤖 SimuBot</h3><p class="muted">Pembantu maya demonstrasi. Versi sebenar boleh disambungkan kepada AI dan pangkalan pengetahuan SimuPlay.</p><div class="chat" id="chat"><div class="bubble">Hai! Saya SimuBot. Apa yang boleh saya bantu tentang SimuPlay?</div></div><div class="chatrow"><input id="chatinput" placeholder="Taip pertanyaan anda..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Hantar</button></div><small class="muted">Paparan ini ialah chatbot demo, bukan sokongan AI 24/7 sebenar.</small></div><div class="panel faq"><h3>Soalan lazim (FAQ)</h3><details><summary>Apakah itu SimuPlay?</summary><p>SimuPlay ialah platform pembelajaran yang menggabungkan simulasi (SBL) dan permainan (GBL).</p></details><details><summary>Siapakah yang boleh menggunakan platform?</summary><p>Murid Tingkatan 1–5, guru dan orang awam mengikut tahap akses yang ditetapkan.</p></details><details><summary>Adakah data kemajuan disimpan?</summary><p>Tidak pada versi demonstrasi ini. Versi produksi memerlukan akaun dan pangkalan data.</p></details><details><summary>Bagaimana mahu menambah nota sebenar?</summary><p>Guru atau pentadbir boleh memuat naik bahan melalui Teacher Hub selepas sistem pengurusan kandungan disambungkan.</p></details></div></div></section>
+<section class="page" id="about"><div class="sectionhead"><div><h2>Maklumat SimuPlay</h2><p>Tentang platform dan matlamatnya.</p></div></div><div class="grid2"><div class="panel"><h3>Visi</h3><p class="muted">Menjadikan pembelajaran lebih bermakna melalui pengalaman simulasi (SBL) dan permainan pendidikan (GBL).</p><h3>Sasaran pengguna</h3><p class="muted">Murid Tingkatan 1–5, guru dan orang awam.</p></div><div class="panel"><h3>Status</h3><p class="muted">Prototaip demonstrasi v1.0. Kandungan sebenar, akaun pengguna dan analitik belum disambungkan.</p><button class="btn" onclick="showModal('login')">Log masuk</button></div></div><div class="panel frm" style="margin-top:14px"><h3>Hubungi kami</h3><p class="muted">Emel: <a id="mail" href="#"></a></p><input id="cN" class="field" style="width:100%;margin-bottom:6px" placeholder="Nama"><input id="cE" class="field" style="width:100%;margin-bottom:6px" placeholder="Emel anda"><textarea id="cM" class="field" rows="3" style="width:100%;margin-bottom:8px" placeholder="Mesej"></textarea><button class="btn" onclick="sendContact()">Hantar</button> <span id="cR" class="muted"></span></div></section>
+</div>
+<footer><span id="fL"></span><span id="fR"></span></footer>
+</main>
+</div>
+<div class="modalback" id="mb" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h3 id="mt"></h3><button class="close" onclick="closeModal()">✕</button></div><div id="mc"></div></div></div>
+<script>
+/* ============ TETAPAN — KEMASKINI DI SINI SAHAJA ============ */
+const CONFIG={
+ APP_NAME:'SimuPlay',
+ TAGLINE:'SIMULATE • PLAY • LEARN',
+ INNOVATION_NAME:'SimuPlay',   // dipaparkan di laman utama dan footer
+ CONTACT_EMAIL:'shakirahsahira45@gmail.com',
+ LOGO_URL:'',                                  // URL imej (cth: logo.png) atau kosong untuk huruf S
+ APPS_SCRIPT_URL:'https://script.google.com/macros/s/AKfycbzZxn2vagf5__FNbyPLg7nCIF3YkMBvcNvDwleFaGCuSCrDtxnqEyBqZ0ms-uMkbUA/exec',                           // tampal URL Web App Apps Script (berakhir /exec)
+ // Nota berdasarkan DSKP. Jika APPS_SCRIPT_URL diisi, nota dibaca dari Google Sheet (tab "Nota") dan senarai ini diabaikan.
+ NOTES:[
+  {s:'Sejarah',f:1,t:'[Tajuk topik — contoh]',k:'[Kod Standard Kandungan DSKP]',r:'[Ringkasan nota]',u:''},
+  {s:'Matematik',f:2,t:'[Tajuk topik — contoh]',k:'[Kod Standard Kandungan DSKP]',r:'[Ringkasan nota]',u:''},
+  {s:'Sains',f:3,t:'[Tajuk topik — contoh]',k:'[Kod Standard Kandungan DSKP]',r:'[Ringkasan nota]',u:'https://contoh.com/nota.pdf'}
+ ]
+};
+</script>
+<script>
+var pts=0,done=0;
+function $(i){return document.getElementById(i)}
+function go(p){document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('active',s.id===p)});document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('active',b.dataset.page===p)});window.scrollTo(0,0)}
+document.getElementById('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.page)});
+function showModal(k,title,html){var d=MODALS[k]||{t:title,h:html};$('mt').textContent=d.t;$('mc').innerHTML=d.h;$('mb').classList.add('show')}
+function closeModal(){$('mb').classList.remove('show')}
+function addPts(n){pts+=n;done=Math.min(done+1,10);$('points').textContent=pts+' mata';$('progressbar').style.width=Math.min(15+done*8,100)+'%'}
+var MODALS={
+login:{t:'Log masuk',h:'<p class="muted">Paparan demo — tiada akaun sebenar.</p><p><input placeholder="Emel / ID pengguna" style="width:100%"></p><p><input type="password" placeholder="Kata laluan" style="width:100%"></p><button class="btn" onclick="closeModal();alert(\'Log masuk demo berjaya.\')">Log masuk</button>'},
+greek:{t:'🏛️ Simulasi Tamadun Yunani',h:'<p>Anda ialah pemimpin sebuah negara kota. Pilih sistem pemerintahan:</p><button class="opt" onclick="pick(this,\'Athens memperkenalkan demokrasi langsung — rakyat mengundi dalam perhimpunan.\')">Demokrasi seperti Athens</button><button class="opt" onclick="pick(this,\'Sparta menekankan latihan ketenteraan dan disiplin.\')">Ketenteraan seperti Sparta</button><div id="fb" class="notice" style="display:none"></div>'},
+science:{t:'🔬 Makmal Sains Maya',h:'<p>Berapakah suhu air mendidih pada tekanan biasa?</p><button class="opt" onclick="pick(this,\'Salah. Air mendidih pada 100 °C.\')">80 °C</button><button class="opt" onclick="pick(this,\'Betul! Air mendidih pada 100 °C.\',1)">100 °C</button><button class="opt" onclick="pick(this,\'Salah. Air mendidih pada 100 °C.\')">120 °C</button><div id="fb" class="notice" style="display:none"></div>'},
+math:{t:'📈 Simulasi Graf Matematik',h:'<p>Graf y = mx. Ubah kecerunan m:</p><input type="range" min="-3" max="3" step="0.5" value="1" oninput="gr(this.value)" style="width:100%"><p>m = <b id="mv">1</b></p><svg viewBox="-50 -50 100 100" width="100%" height="220" style="background:var(--bg);border-radius:10px"><path d="M-50 0H50M0 -50V50" stroke="#888" stroke-width=".5"/><line id="ln" x1="-50" y1="50" x2="50" y2="-50" stroke="#168d9b" stroke-width="1.5"/></svg>'},
+geo:{t:'🌏 Cabaran Geografi',h:'<p>Gunung tertinggi di Malaysia ialah…</p><button class="opt" onclick="pick(this,\'Betul! Gunung Kinabalu (4,095 m), di Sabah.\',1)">Gunung Kinabalu</button><button class="opt" onclick="pick(this,\'Salah. Jawapan ialah Gunung Kinabalu.\')">Gunung Tahan</button><button class="opt" onclick="pick(this,\'Salah. Jawapan ialah Gunung Kinabalu.\')">Gunung Ledang</button><div id="fb" class="notice" style="display:none"></div>'},
+mission:{t:'🧩 Misi Susun Fakta',h:'<p>Klik mengikut urutan betul untuk proses fotosintesis:</p><div id="ms"></div><div id="fb" class="notice" style="display:none"></div>'}
+};
+function pick(b,msg,ok){var f=$('fb');f.style.display='block';f.textContent=msg;if(ok||/Betul/.test(msg)||b.textContent.indexOf('Athens')>-1||b.textContent.indexOf('Sparta')>-1){if(!b.dataset.d){b.dataset.d=1;addPts(10)}}}
+function gr(v){$('mv').textContent=v;var y=-v*50;$('ln').setAttribute('y1',-y);$('ln').setAttribute('y2',y)}
+var MS=['Tumbuhan menyerap cahaya matahari','Klorofil menukar tenaga cahaya','Air dan CO₂ ditukar kepada glukosa','Oksigen dibebaskan'],step=0;
+function mission(){step=0;var s=MS.slice().sort(function(){return Math.random()-.5}),h='';s.forEach(function(t){h+='<button class="opt" onclick="ms(this,\''+MS.indexOf(t)+'\')">'+t+'</button>'});$('ms').innerHTML=h}
+function ms(b,i){if(+i===step){b.classList.add('ok');b.disabled=true;step++;if(step===MS.length){$('fb').style.display='block';$('fb').textContent='Tahniah! Misi selesai (+20 mata).';addPts(20)}}else{b.classList.add('bad');setTimeout(function(){b.classList.remove('bad')},500)}}
+var oldShow=showModal;showModal=function(k,t,h){oldShow(k,t,h);if(k==='mission')mission()};
+var Q=[['Tamadun Yunani terkenal dengan demokrasi di…',['Athens','Sparta','Mesir','Rom'],0],['12 × 8 = ?',['86','96','108','98'],1],['Gas yang diperlukan tumbuhan untuk fotosintesis?',['Oksigen','Nitrogen','Karbon dioksida','Hidrogen'],2],['Ibu negara Malaysia?',['Putrajaya','Johor Bahru','Kuching','Kuala Lumpur'],3],['Planet terdekat dengan Matahari?',['Utarid','Zuhrah','Marikh','Musytari'],0]],qi=0,qs=0;
+function startQuiz(){qi=0;qs=0;$('mt').textContent='⚡ Kuiz Pantas';$('mb').classList.add('show');qShow()}
+function qShow(){if(qi>=Q.length){$('mc').innerHTML='<h3>Selesai! Skor: '+qs+'/'+Q.length+'</h3><p class="muted">+'+qs*10+' mata ditambah.</p><button class="btn" onclick="startQuiz()">Main semula</button>';addPts(qs*10);return}
+var q=Q[qi],h='<small class="muted">Soalan '+(qi+1)+'/'+Q.length+'</small><p><b>'+q[0]+'</b></p>';q[1].forEach(function(o,i){h+='<button class="opt" onclick="qAns(this,'+i+')">'+o+'</button>'});$('mc').innerHTML=h}
+function qAns(b,i){var q=Q[qi],bs=$('mc').querySelectorAll('.opt');bs.forEach(function(x){x.disabled=true});bs[q[2]].classList.add('ok');if(i===q[2])qs++;else b.classList.add('bad');qi++;setTimeout(qShow,900)}
+var BL=['Mengingat','Memahami','Mengaplikasi','Menganalisis','Menilai','Mencipta'],CB=[85,78,70,55,42,30],SB=[90,80,65,50,35,20],MY=[],CUR=null;
+var LIB=[{t:'Simulasi Tamadun Yunani',s:'Sejarah',f:1,o:'Menghuraikan ciri pemerintahan negara kota Yunani.',b:1},{t:'Makmal Sains Maya: Fotosintesis',s:'Sains',f:2,o:'Menjelaskan faktor yang mempengaruhi kadar fotosintesis.',b:2},{t:'Simulasi Graf Linear',s:'Matematik',f:2,o:'Mentafsir kesan kecerunan pada graf y = mx.',b:3},{t:'Cabaran Geografi: Muka Bumi',s:'Geografi',f:1,o:'Mengenal pasti bentuk muka bumi dan sumber.',b:0},{t:'Simulasi Pasaran Ekonomi',s:'Ekonomi',f:4,o:'Menganalisis kesan permintaan dan penawaran terhadap harga.',b:3},{t:'Debat Isu Alam Sekitar',s:'Bahasa Inggeris',f:3,o:'Menilai hujah dan menyampaikan pendirian dengan bukti.',b:4}];
+var ASG=[{t:'Simulasi Tamadun Yunani',mode:'Video',kelas:'2 Bestari',due:'2026-12-10',b:1}];
+var SUB=[{n:'Aisyah',s:'Simulasi Tamadun Yunani',m:'Video',b:2,c:[['Ketepatan fakta',8],['Penggunaan istilah',6],['Huraian dan hujah',7]],r:'Menerangkan demokrasi Athens dengan contoh; beberapa istilah kurang tepat.'},{n:'Hafiz',s:'Makmal Sains Maya',m:'Interaktif',b:1,c:[['Ketepatan fakta',9],['Penggunaan istilah',8],['Huraian dan hujah',5]],r:'Jawapan tepat tetapi penjelasan faktor fotosintesis ringkas.'},{n:'Mei Ling',s:'Debat Isu Alam Sekitar',m:'Video',b:4,c:[['Ketepatan fakta',7],['Penggunaan istilah',9],['Huraian dan hujah',9]],r:'Hujah dinilai dengan bukti yang jelas.'}];
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tab(n){var ids=['tLib','tBuild','tAI','tBloom'];document.querySelectorAll('#teacher .tp').forEach(function(x){x.classList.toggle('on',x.id===n)});document.querySelectorAll('#ttabs button').forEach(function(b,i){b.classList.toggle('on',ids[i]===n)})}
+function bars(id,a){$(id).innerHTML=a.map(function(v,i){return '<div class="bar"><span>C'+(i+1)+' '+BL[i]+'</span><span class="t"><i style="width:'+v+'%"></i></span><b>'+v+'%</b></div>'}).join('')}
+function renderLib(){var s=$('lSubj').value,h='';LIB.forEach(function(x,i){if(s==='Semua subjek'||s===x.s)h+='<div class="tile"><span class="tag">'+x.s+' • Tingkatan '+x.f+'</span><h3 style="margin-top:10px">'+x.t+'</h3><p><b>Objektif:</b> '+x.o+'<br><b>Cadangan Bloom:</b> C'+(x.b+1)+' '+BL[x.b]+'</p><button class="btn" onclick="openAssign(\'lib\','+i+')">Beri tugasan</button></div>'});$('libGrid').innerHTML=h}
+function renderMy(){var h='';MY.forEach(function(x,i){h+='<div class="tile"><span class="tag">'+E(x.s)+' • Tingkatan '+x.f+'</span><h3 style="margin-top:10px">'+E(x.t)+'</h3><p>'+x.mode+' • C'+(x.b+1)+' '+BL[x.b]+' • '+x.qs.length+' soalan • '+x.tot+' markah</p><button class="btn light" onclick="prev('+i+')">Pratonton</button> <button class="btn" onclick="openAssign(\'my\','+i+')">Beri tugasan</button></div>'});$('myGrid').innerHTML=h||'<p class="muted">Belum ada simulasi. Bina yang pertama di atas.</p>'}
+function addQ(){var d=document.createElement('div');d.className='qrow';d.innerHTML='<input class="field q" placeholder="Soalan" style="width:100%;margin-bottom:6px"><input class="field o" placeholder="Pilihan A" style="width:100%;margin-bottom:4px"><input class="field o" placeholder="Pilihan B" style="width:100%;margin-bottom:4px"><input class="field o" placeholder="Pilihan C" style="width:100%"><div style="display:flex;gap:8px;margin-top:6px;align-items:center"><select class="field c"><option value="0">Betul: A</option><option value="1">Betul: B</option><option value="2">Betul: C</option></select><input class="field m" type="number" min="1" value="2" style="width:80px" oninput="tot()"><button class="close" onclick="this.closest(\'.qrow\').remove();tot()">Buang</button></div>';$('bq').appendChild(d);tot()}
+function tot(){var t=0;document.querySelectorAll('#bq .m').forEach(function(m){t+=+m.value||0});$('bTot').textContent=t}
+function saveSim(){var t=$('bT').value.trim();if(!t){$('bT').focus();return}var qs=[];document.querySelectorAll('#bq .qrow').forEach(function(r){var q=r.querySelector('.q').value.trim();if(q)qs.push({q:q,o:Array.prototype.map.call(r.querySelectorAll('.o'),function(x){return x.value}),c:+r.querySelector('.c').value,m:+r.querySelector('.m').value||0})});MY.push({t:t,s:$('bS').value,f:$('bF').value,b:+$('bB').value,mode:$('bM').value,o:$('bO').value,i:$('bI').value,r:$('bR').value,qs:qs,tot:qs.reduce(function(a,q){return a+q.m},0)});$('bT').value='';$('bO').value='';$('bI').value='';$('bR').value='';$('bq').innerHTML='';addQ();renderMy()}
+function prev(i){var x=MY[i],h='<p class="muted">'+E(x.o)+'</p><p>'+E(x.i)+'</p>';x.qs.forEach(function(q,n){h+='<div class="qrow"><b>'+(n+1)+'. '+E(q.q)+'</b> ('+q.m+' m)<br>'+q.o.map(function(o,k){return (k===q.c?'✅ ':'')+'ABC'[k]+'. '+E(o)}).join('<br>')+'</div>'});if(x.r)h+='<p><b>Skema AI:</b><br>'+E(x.r).replace(/\n/g,'<br>')+'</p>';showModal('pv',E(x.t),h)}
+function openAssign(src,i){CUR=src==='lib'?LIB[i]:MY[i];var v=CUR.mode==='Video';showModal('as','Beri tugasan','<p><b>'+E(CUR.t)+'</b><br><small class="muted">Aras Bloom: C'+(CUR.b+1)+' '+BL[CUR.b]+'</small></p><label>Kelas</label><select id="ak" class="field" style="width:100%"><option>1 Amanah</option><option>2 Bestari</option><option>3 Cemerlang</option><option>4 Dinamik</option><option>5 Elit</option></select><label>Jenis tugasan</label><select id="am" class="field" style="width:100%"><option'+(v?'':' selected')+'>Simulasi interaktif</option><option'+(v?' selected':'')+'>Video</option></select><label>Tarikh akhir</label><input type="date" id="ad" style="width:100%"><p><button class="btn" onclick="doAssign()">Beri tugasan</button></p>')}
+function doAssign(){ASG.push({t:CUR.t,mode:$('am').value,kelas:$('ak').value,due:$('ad').value||'—',b:CUR.b});renderAsg();$('mc').innerHTML='<p>✅ Tugasan diberikan kepada '+$('ak').value+'.</p><button class="btn" onclick="closeModal()">Tutup</button>'}
+function renderAsg(){var t='',s='';ASG.forEach(function(a){var l='<b>'+E(a.t)+'</b><br><small class="muted">'+a.mode+' • '+a.kelas+' • Akhir: '+a.due+' • C'+(a.b+1)+' '+BL[a.b]+'</small>',vd=a.mode==='Video';t+='<div style="padding:8px 0;border-bottom:1px solid var(--line)">'+l+'</div>';s+='<div style="padding:8px 0;border-bottom:1px solid var(--line)">'+l+'<br><button class="btn light" style="margin-top:6px" onclick="'+(vd?'doVideo()':'startQuiz()')+'">'+(vd?'Hantar video':'Mula simulasi')+'</button></div>'});$('tAsg').innerHTML=t||'<span class="muted">Belum ada tugasan.</span>';$('stAsg').innerHTML=s||'<span class="muted">Tiada tugasan.</span>'}
+function doVideo(){showModal('vd','Hantar video','<p class="muted">Muat naik rakaman aktiviti anda (demo).</p><input type="file" accept="video/*" style="width:100%"><p class="muted">Video dinilai oleh AI mengikut skema guru, kemudian disahkan oleh guru.</p><button class="btn" onclick="sendVid()">Hantar</button>')}
+function sendVid(){addPts(5);$('mc').innerHTML='<p>✅ Dihantar. Menunggu penilaian AI dan pengesahan guru. (+5 mata)</p><button class="btn" onclick="closeModal()">Tutup</button>'}
+function renderAI(){var h='';SUB.forEach(function(x,j){var t=0,cr='';x.c.forEach(function(c){t+=c[1];cr+='<div class="bar"><span>'+c[0]+'</span><span class="t"><i style="width:'+c[1]*10+'%"></i></span><b>'+c[1]+'/10</b></div>'});h+='<div class="panel" style="margin-bottom:12px"><b>'+x.n+'</b> • '+x.s+' <span class="tag">'+x.m+'</span> <span class="tag">C'+(x.b+1)+' '+BL[x.b]+'</span>'+cr+'<p class="muted" style="font-size:13px">🤖 '+x.r+'</p><div id="v'+j+'">Markah AI: <b>'+t+'/30</b> • Markah guru: <input id="tm'+j+'" type="number" min="0" max="30" value="'+t+'" class="field" style="width:80px"> <button class="btn" onclick="verify('+j+')">Sahkan</button></div></div>'});$('aiList').innerHTML=h}
+function verify(j){$('v'+j).innerHTML='✅ <b>Disahkan guru: '+$('tm'+j).value+'/30</b>'}
+$('bB').innerHTML=BL.map(function(n,i){return '<option value="'+i+'">C'+(i+1)+' '+n+'</option>'}).join('');
+renderLib();renderMy();renderAsg();renderAI();bars('tb',CB);bars('sb',SB);addQ();
+var SUBJ=['Bahasa Melayu','Bahasa Inggeris','Matematik','Sains','Sejarah','Geografi'],ICON=['📖','🔤','➗','🔬','🏛️','🌏'];
+$('search').addEventListener('input',function(){var q=this.value.toLowerCase();document.querySelectorAll('.page.active .tile').forEach(function(t){t.style.display=t.textContent.toLowerCase().indexOf(q)>-1?'':'none'})});
+var REPLY=[['simulasi','Simulation Lab membolehkan anda meneroka situasi pembelajaran secara maya.'],['game|permainan|kuiz','Cuba Game Zone untuk Kuiz Pantas dan Misi Susun Fakta!'],['nota','Digital Notes mengandungi nota mengikut tingkatan dan mata pelajaran.'],['guru','Teacher Hub membantu guru menyusun bahan dan memantau kelas.'],['log|akaun','Klik butang Log masuk di penjuru atas (demo sahaja).']];
+function sendChat(){var i=$('chatinput'),v=i.value.trim();if(!v)return;var c=$('chat');c.insertAdjacentHTML('beforeend','<div class="bubble me"></div>');c.lastChild.textContent=v;i.value='';var r='Terima kasih! Ini versi demo — sila rujuk FAQ atau cuba tanya tentang simulasi, kuiz, nota atau guru.';REPLY.forEach(function(x){if(new RegExp(x[0],'i').test(v))r=x[1]});setTimeout(function(){c.insertAdjacentHTML('beforeend','<div class="bubble"></div>');c.lastChild.textContent=r;c.scrollTop=c.scrollHeight},500);c.scrollTop=c.scrollHeight}
+
+function api(a,d){if(!CONFIG.APPS_SCRIPT_URL)return Promise.resolve(null);return fetch(CONFIG.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:a,data:d})}).then(function(r){return r.json()}).catch(function(){return null})}
+var NOTES_DATA=CONFIG.NOTES;
+function renderNotes(){var l=$('nLevel').value,s=$('nSubj').value,h='';NOTES_DATA.forEach(function(n){if((l==='Semua tingkatan'||l==='Tingkatan '+n.f)&&(s==='Semua mata pelajaran'||s===n.s))h+='<div class="tile"><div class="tileicon" style="background:#e9f0ff">'+(ICON[SUBJ.indexOf(n.s)]||'📘')+'</div><span class="tag">'+E(n.s)+' • Tingkatan '+n.f+'</span><h3 style="margin-top:8px">'+E(n.t)+'</h3><p><b>DSKP:</b> '+E(n.k||'-')+'<br>'+E(n.r||'')+'</p>'+(n.u?'<a class="btn light" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="'+E(n.u)+'">Buka nota</a>':'')+'</div>'});$('notesGrid').innerHTML=h||'<p class="muted">Tiada nota.</p>'}
+function applyConfig(){document.title=CONFIG.APP_NAME+' — '+CONFIG.TAGLINE;document.querySelector('.brandtext strong').textContent=CONFIG.APP_NAME;document.querySelector('.brandtext small').textContent=CONFIG.TAGLINE;$('innov').textContent=CONFIG.INNOVATION_NAME;if(CONFIG.LOGO_URL){var i=new Image();i.alt='Logo';i.src=CONFIG.LOGO_URL;$('logo').textContent='';$('logo').appendChild(i)}$('mail').textContent=CONFIG.CONTACT_EMAIL;$('mail').href='mailto:'+CONFIG.CONTACT_EMAIL;$('fL').textContent='© 2026 '+CONFIG.APP_NAME+(CONFIG.INNOVATION_NAME!==CONFIG.APP_NAME?' — '+CONFIG.INNOVATION_NAME:'');$('fR').textContent=CONFIG.CONTACT_EMAIL}
+function sendContact(){var d={nama:$('cN').value,emel:$('cE').value,mesej:$('cM').value};if(!d.mesej.trim())return;if(!CONFIG.APPS_SCRIPT_URL){location.href='mailto:'+CONFIG.CONTACT_EMAIL+'?subject='+encodeURIComponent('Pertanyaan '+CONFIG.APP_NAME)+'&body='+encodeURIComponent(d.mesej+'\n\n'+d.nama+' ('+d.emel+')');return}$('cR').textContent='Menghantar...';api('Hubungi',d).then(function(r){$('cR').textContent=r&&r.ok?'Dihantar. Terima kasih!':'Gagal dihantar.'})}
+var _ss=saveSim;saveSim=function(){var n=MY.length;_ss();if(MY.length>n)api('Simulasi',MY[MY.length-1])};
+var _da=doAssign;doAssign=function(){var n=ASG.length;_da();if(ASG.length>n)api('Tugasan',ASG[ASG.length-1])};
+var _vf=verify;verify=function(j){var m=$('tm'+j).value;_vf(j);api('Markah',{pelajar:SUB[j].n,simulasi:SUB[j].s,markah:m})};
+applyConfig();renderNotes();
+if(CONFIG.APPS_SCRIPT_URL)fetch(CONFIG.APPS_SCRIPT_URL+'?action=notes').then(function(r){return r.json()}).then(function(j){if(j.notes){NOTES_DATA=j.notes;renderNotes()}}).catch(function(){});
+
+/* SIMUPLAY 2.0 — local prototype enhancements.
+   localStorage is device/browser-specific, not a secure cloud database. */
+(function(){
+  const STORE='simuplay_v2_demo';
+  const saved=(()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return {}}})();
+  let profile=saved.profile||null;
+  if(Array.isArray(saved.MY))MY=saved.MY;
+  if(Array.isArray(saved.ASG))ASG=saved.ASG;
+  if(Number.isFinite(saved.pts))pts=saved.pts;
+  if(Number.isFinite(saved.done))done=saved.done;
+
+  function persist(){
+    try{localStorage.setItem(STORE,JSON.stringify({pts:pts,done:done,MY:MY,ASG:ASG,profile:profile}))}catch(e){}
+  }
+  const baseAddPts=addPts;
+  addPts=function(n){baseAddPts(n);persist();renderLeaderboard()};
+  const baseSaveSim=saveSim;
+  saveSim=function(){const before=MY.length;baseSaveSim();if(MY.length>before){persist();renderClassRecords()}};
+  const baseDoAssign=doAssign;
+  doAssign=function(){const before=ASG.length;baseDoAssign();if(ASG.length>before){persist();renderClassRecords()}};
+  const baseVerify=verify;
+  verify=function(j){baseVerify(j);persist()};
+
+  function updateProfile(){
+    const btn=$('loginBtn'),avatar=document.querySelector('.avatar');
+    if(btn){btn.textContent=profile?'Akaun':'Log masuk';btn.onclick=()=>showModal(profile?'profile':'login')}
+    if(avatar)avatar.textContent=profile?profile.name.trim().charAt(0).toUpperCase():'SP';
+    renderLeaderboard();
+  }
+  MODALS.login={t:'Profil pengguna (demo)',h:'<p class="muted">Profil ini hanya disimpan pada pelayar/peranti ini. Ia bukan akaun atau pengesahan identiti sebenar.</p><label>Nama paparan</label><input id="demoName" placeholder="Contoh: Aisyah" style="width:100%"><label>Peranan</label><select id="demoRole" class="field" style="width:100%"><option>Murid</option><option>Guru</option><option>Orang awam</option></select><p><button class="btn" onclick="demoLogin()">Teruskan</button></p>'};
+  MODALS.profile={t:'Profil SimuPlay',h:'<div id="profileInfo" class="muted"></div><p><button class="btn outline" onclick="demoLogout()">Log keluar</button></p>'};
+  window.demoLogin=function(){
+    const name=$('demoName').value.trim();
+    if(!name){$('demoName').focus();return}
+    profile={name:name,role:$('demoRole').value};persist();closeModal();updateProfile();
+  };
+  window.demoLogout=function(){profile=null;persist();closeModal();updateProfile()};
+  const originalShow=showModal;
+  showModal=function(k,t,h){originalShow(k,t,h);if(k==='profile'&&profile)$('profileInfo').textContent=profile.name+' • '+profile.role};
+
+  window.renderClassRecords=function(){
+    const el=$('classRecords');if(!el)return;
+    el.innerHTML=ASG.length?ASG.map((a,i)=>'<div class="recordrow"><span class="ranknum">'+(i+1)+'</span><div><b>'+E(a.t)+'</b><div class="small-note">'+E(a.kelas)+' • '+E(a.mode)+' • Tarikh akhir: '+E(a.due)+'</div></div><span class="tag">C'+(a.b+1)+'</span></div>').join(''):'<p class="muted">Belum ada tugasan. Berikan tugasan melalui Simulation Library atau My Simulation Builder.</p>';
+  };
+  window.renderLeaderboard=function(){
+    const el=$('leaderboard');if(!el)return;
+    const name=profile?profile.name:'Pelajar demo';
+    el.innerHTML='<div class="rankrow"><span class="ranknum">1</span><div><b>'+E(name)+'</b><div class="small-note">'+(profile?E(profile.role):'Belum log masuk')+'</div></div><b>'+pts+' mata</b></div><p class="small-note">Paparan ini hanya menggunakan data pada pelayar semasa. Papan kedudukan antara pengguna memerlukan pangkalan data awan.</p>';
+  };
+
+  let english=false;
+  window.toggleLanguage=function(){
+    english=!english;
+    const nav=[
+      ['[data-page="home"] .navtext','Home','Utama'],
+      ['[data-page="simulation"] .navtext','Simulation Lab','Simulation Lab'],
+      ['[data-page="games"] .navtext','Game Zone','Game Zone'],
+      ['[data-page="notes"] .navtext','Digital Notes','Nota Digital'],
+      ['[data-page="exam"] .navtext','Exam Centre','Exam Centre'],
+      ['[data-page="progress"] .navtext','Student','Pelajar'],
+      ['[data-page="teacher"] .navtext','Teacher Studio','Teacher Studio'],
+      ['[data-page="inbox"] .navtext','Inbox','Inbox'],
+      ['[data-page="help"] .navtext','Help Centre','Help Centre'],
+      ['[data-page="about"] .navtext','About','Maklumat']
+    ];
+    nav.forEach(([sel,en,bm])=>{const el=document.querySelector(sel);if(el)el.textContent=english?en:bm});
+    $('langToggle').textContent=english?'BM':'EN';
+    document.documentElement.lang=english?'en':'ms';
+    $('search').placeholder=english?'Search notes, subjects or activities...':'Cari nota, subjek atau aktiviti...';
+    const h=document.querySelector('#home .welcome h1'),p=document.querySelector('#home .welcome p');
+    if(english){h.innerHTML='Learn through experience.<br>Explore knowledge through play.';p.textContent='An interactive learning platform combining simulation and educational games for meaningful learning.'}
+    else{h.innerHTML='Belajar melalui pengalaman.<br>Teroka ilmu dengan permainan.';p.textContent='Platform pembelajaran interaktif yang menggabungkan simulasi dan permainan untuk menjadikan pembelajaran lebih bermakna.'}
+  };
+
+  $('points').textContent=pts+' mata';
+  $('progressbar').style.width=Math.min(15+done*8,100)+'%';
+  renderMy();renderAsg();renderClassRecords();renderLeaderboard();updateProfile();
+  window.addEventListener('beforeunload',persist);
+})();
+
+</script>
+</body>
+</html>
