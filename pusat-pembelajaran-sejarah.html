@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimuPlay | Pusat Pembelajaran Sejarah</title>
+<style>
+:root{--navy:#102f50;--teal:#168d9b;--gold:#f2b84b;--ink:#203449;--muted:#6d7d8d;--bg:#f3f7fa;--white:#fff;--line:#e3ebf1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,"Segoe UI",sans-serif}
+button,select,input{font:inherit}button{cursor:pointer;border:0}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:var(--navy);color:#fff;padding:24px 16px}.brand{display:flex;gap:11px;align-items:center;margin-bottom:30px}.mark{width:43px;height:43px;border-radius:14px;background:#fff;color:var(--teal);display:grid;place-items:center;font-weight:900;font-size:23px}.brand strong{font-size:21px}.brand small{display:block;color:#b9d8e5;font-size:10px;letter-spacing:1px}
+.navlabel{font-size:10px;letter-spacing:1.5px;color:#9bb8ca;font-weight:800;margin:12px}.nav a{display:block;text-decoration:none;color:#d7e5ee;padding:11px 12px;border-radius:10px;margin:4px 0;font-weight:650}.nav a.active,.nav a:hover{background:#24516f;color:white}
+main{min-width:0}.topbar{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px;position:sticky;top:0;z-index:4}.pill{background:#e9f6f5;color:#13747e;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:800}
+.content{max-width:1400px;margin:auto;padding:28px 30px 60px}.hero{background:linear-gradient(115deg,#102f50,#17677b);color:white;border-radius:20px;padding:28px 30px;margin-bottom:20px}.eyebrow{color:#a9dfe0;font-size:11px;letter-spacing:1.5px;font-weight:800}.hero h1{font-size:30px;line-height:1.2;margin:8px 0}.hero p{color:#d3e6ee;max-width:760px;margin:8px 0 0}
+.filters,.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.field{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:white;color:var(--ink);min-width:160px}.field.search{flex:1;min-width:220px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 12px}.sectionhead h2{margin:0;font-size:20px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.card{transition:.15s}.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #163b5515}.icon{width:44px;height:44px;border-radius:13px;background:#eaf5f6;display:grid;place-items:center;font-size:21px;margin-bottom:10px}.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf5f7;color:#267480;font-size:11px;font-weight:800}.card h3{margin:9px 0 5px;font-size:17px}.card p{color:var(--muted);font-size:13px;margin:5px 0 12px}
+.btn{background:var(--teal);color:white;padding:10px 15px;border-radius:9px;font-weight:750}.btn.gold{background:var(--gold);color:#27394b}.btn.light{background:#edf5f7;color:#17677b}.btn.outline{background:white;border:1px solid var(--line);color:var(--ink)}
+.notice{background:#fff8e8;border:1px solid #f6e5bd;color:#75551a;border-radius:12px;padding:12px 14px;font-size:13px;margin:14px 0}
+.detail{display:none}.detail.active{display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:9px;color:var(--ink);font-weight:700}.tabs button.on{background:var(--teal);color:white;border-color:var(--teal)}
+.tabpane{display:none}.tabpane.on{display:block}.note h3{margin-top:0}.note h4{margin-bottom:4px}.note p,.note li{line-height:1.7}.mindmap{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mindmap div{border:1px solid var(--line);border-radius:12px;padding:13px;background:#f8fbfc}.mindmap b{display:block;color:#17677b;margin-bottom:4px}
+.standard{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.standard:last-child{border:0}
+.quizq{border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0}.option{display:block;width:100%;text-align:left;background:#f3f7fa;color:var(--ink);padding:10px 12px;border-radius:9px;margin:7px 0;border:1px solid var(--line)}.option.correct{background:#e0f4e9;border-color:#5ab58b}.option.wrong{background:#fff0ef;border-color:#e5a19b}
+footer{padding:22px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:900px){.app{grid-template-columns:190px 1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.app{display:block}.sidebar{padding:12px}.brand{margin-bottom:8px}.nav{display:flex;overflow:auto;gap:4px}.nav a{white-space:nowrap;font-size:12px;padding:8px}.navlabel{display:none}.topbar{height:55px;padding:0 14px}.content{padding:16px 14px 35px}.hero{padding:22px 18px}.hero h1{font-size:24px}.grid,.mindmap{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="mark">S</div><div><strong>SimuPlay</strong><small>SIMULATE • PLAY • LEARN</small></div></div>
+  <div class="navlabel">PUSAT PEMBELAJARAN</div>
+  <nav class="nav">
+    <a href="index.html">← Kembali ke SimuPlay</a>
+    <a class="active" href="#catalog">Sejarah</a>
+  </nav>
+  <div class="notice" style="margin-top:24px;background:#173d5d;border-color:#31516b;color:#d7e5ee">Pusat sumber Sejarah Tingkatan 1–5. Kandungan boleh dikembangkan mengikut DSKP.</div>
+</aside>
+<main>
+<header class="topbar"><b>Pusat Pembelajaran Sejarah</b><span class="pill">TINGKATAN 1–5</span></header>
+<div class="content">
+<section class="hero">
+  <div class="eyebrow">SIMUPLAY • HISTORY LEARNING HUB</div>
+  <h1>Kenali sejarah, fahami bukti,<br>bina pemikiran kritis.</h1>
+  <p>Pilih tingkatan dan topik untuk meneroka nota lengkap, ringkasan, peta minda, sumber sejarah serta latihan kendiri dalam satu ruang.</p>
+</section>
+<div class="filters" id="catalog">
+  <select id="level" class="field" aria-label="Pilih tingkatan">
+    <option value="all">Semua tingkatan</option><option value="1">Tingkatan 1</option><option value="2">Tingkatan 2</option><option value="3">Tingkatan 3</option><option value="4">Tingkatan 4</option><option value="5">Tingkatan 5</option>
+  </select>
+  <select id="type" class="field" aria-label="Kategori kandungan">
+    <option value="all">Semua kategori</option><option value="asas">Pengenalan & konsep</option><option value="kerajaan">Kerajaan & tamadun</option><option value="moden">Sejarah moden</option><option value="negara">Pembinaan negara</option>
+  </select>
+  <input id="search" class="field search" placeholder="Cari topik atau kata kunci..." aria-label="Cari topik">
+</div>
+<div class="sectionhead"><div><h2>Teroka mengikut tingkatan</h2><div class="muted small">Pilih topik untuk membuka bahan pembelajaran.</div></div><span class="tag" id="count">5 contoh topik</span></div>
+<div class="grid" id="topicGrid"></div>
+<div class="notice"><b>Nota ketepatan kurikulum:</b> Kad di bawah ialah kandungan contoh untuk menguji fungsi modul, bukan pengesahan senarai bab rasmi atau kod SK/SP DSKP. Sebelum penerbitan rasmi, tajuk, nombor bab, SK dan SP hendaklah dipadankan dengan dokumen DSKP KPM terkini bagi setiap tingkatan.</div>
+<section id="topicDetail" class="panel detail" style="margin-top:20px">
+  <div class="sectionhead"><div><span class="tag" id="dMeta">Sejarah</span><h2 id="dTitle" style="margin-top:8px">Tajuk topik</h2><p class="muted" id="dObjective"></p></div><button class="btn outline" onclick="closeTopic()">Tutup</button></div>
+  <div class="tabs">
+    <button class="on" data-tab="full">Nota lengkap</button><button data-tab="summary">Ringkasan</button><button data-tab="mind">Peta minda</button><button data-tab="visual">Infografik</button><button data-tab="dskp">DSKP & standard</button><button data-tab="practice">Latihan</button><button data-tab="sources">Sumber</button>
+  </div>
+  <div class="tabpane on" id="tab-full"></div>
+  <div class="tabpane" id="tab-summary"></div>
+  <div class="tabpane" id="tab-mind"></div>
+  <div class="tabpane" id="tab-visual"></div>
+  <div class="tabpane" id="tab-dskp"></div>
+  <div class="tabpane" id="tab-practice"></div>
+  <div class="tabpane" id="tab-sources"></div>
+</section>
+</div>
+<footer>© 2026 SimuPlay • Pusat Pembelajaran Sejarah • Versi modul prototaip Fasa 1</footer>
+</main></div>
+<script>
+const TOPICS=[
+ {id:'f1-greek',level:1,type:'kerajaan',title:'Pengenalan Tamadun Yunani',sub:'Contoh topik • Tingkatan 1',objective:'Mengenal pasti ciri asas kehidupan dan pemerintahan masyarakat Yunani.',keywords:'Yunani Athens Sparta negara kota demokrasi',full:[
+  ['Pengenalan','Tamadun Yunani berkembang di kawasan Semenanjung Greece dan pulau-pulau di sekitarnya. Bentuk muka bumi yang bergunung-ganang serta kedudukan berhampiran laut mempengaruhi pembentukan komuniti dan hubungan antara petempatan.'],
+  ['Negara kota (polis)','Masyarakat Yunani membentuk negara kota yang mempunyai pemerintahan, undang-undang dan identiti tersendiri. Athens dan Sparta merupakan dua negara kota yang sering dibandingkan kerana mempunyai ciri politik dan sosial yang berbeza.'],
+  ['Athens dan demokrasi','Athens terkenal dengan amalan demokrasi langsung dalam kalangan warganegara lelaki dewasa yang memenuhi syarat pada zaman tersebut. Penyertaan politik tidak merangkumi semua penduduk; wanita, hamba dan orang asing tidak menikmati hak politik yang sama.'],
+  ['Sparta','Sparta memberi penekanan kepada disiplin, latihan ketenteraan dan kehidupan yang berorientasikan pertahanan negara kota. Perbezaan ini menunjukkan bahawa negara kota Yunani tidak mempunyai satu bentuk pemerintahan yang seragam.'],
+  ['Kepentingan mempelajari tamadun','Kajian tentang Yunani membantu murid membandingkan bentuk pemerintahan, menilai konsep kewarganegaraan dan memahami bahawa amalan politik berubah mengikut tempat serta zaman.']
+ ],summary:['Yunani terdiri daripada pelbagai negara kota (polis).','Athens terkenal dengan demokrasi langsung bagi kelompok warganegara yang layak.','Sparta menekankan disiplin dan ketenteraan.','Hak politik di Athens tidak dinikmati secara sama rata oleh semua penduduk.'],mind:[['Yunani','Kawasan Semenanjung Greece dan pulau sekitarnya'],['Polis','Negara kota yang mempunyai pemerintahan sendiri'],['Athens','Demokrasi langsung dalam kalangan warganegara yang layak'],['Sparta','Disiplin, latihan ketenteraan dan pertahanan']],visual:[['POLIS','Negara kota'],['ATHENS','Demokrasi langsung'],['SPARTA','Ketenteraan dan disiplin'],['PENGAJARAN','Sistem politik berbeza mengikut masyarakat']],sk:'Belum dipadankan dengan kod SK rasmi.',sp:'Masukkan pernyataan SP tepat berdasarkan DSKP KPM selepas dokumen rujukan disahkan.',sources:['Buku teks Sejarah KSSM Tingkatan 1 – semak edisi yang digunakan oleh sekolah.','Dokumen DSKP KSSM Sejarah Tingkatan 1 – masukkan pautan/halaman rasmi selepas pengesahan.'],questions:[{q:'Apakah maksud negara kota (polis) dalam konteks Yunani?',a:['Petempatan yang mempunyai pemerintahan sendiri','Wilayah yang diperintah oleh Mesir','Kawasan tanpa undang-undang'],c:0,why:'Polis merujuk kepada negara kota yang mempunyai pemerintahan dan identiti tersendiri.'},{q:'Pernyataan manakah paling tepat tentang Athens?',a:['Semua penduduk mempunyai hak politik sama rata','Athens mengamalkan demokrasi langsung bagi warganegara yang layak','Athens menolak penyertaan politik'],c:1,why:'Penyertaan politik Athens terhad kepada kelompok warganegara yang memenuhi syarat.'}]},
+ {id:'f2-melaka',level:2,type:'kerajaan',title:'Kesultanan Melayu Melaka',sub:'Contoh topik • Tingkatan 2',objective:'Meneroka peranan pentadbiran, perdagangan dan perundangan dalam perkembangan Melaka.',full:[['Pengenalan','Kesultanan Melayu Melaka muncul sebagai sebuah kerajaan penting di Alam Melayu. Kedudukan strategiknya di Selat Melaka membantu perkembangan kegiatan perdagangan dan hubungan serantau.'],['Pentadbiran','Sistem pentadbiran berasaskan hierarki pemerintahan dengan sultan sebagai pemerintah tertinggi dan pembesar membantu urusan kerajaan.'],['Perdagangan','Pelabuhan Melaka berkembang melalui kedudukan geografi, kemudahan perdagangan, keselamatan dan peranan pentadbir pelabuhan.'],['Perundangan','Hukum Kanun Melaka dan Undang-Undang Laut Melaka menjadi antara asas peraturan yang mengatur kehidupan masyarakat serta kegiatan perdagangan.']],summary:['Melaka berkembang sebagai pusat perdagangan serantau.','Sultan dan pembesar memainkan peranan dalam pentadbiran.','Peraturan darat dan laut membantu mengurus kerajaan serta perdagangan.'],mind:[['Pemerintahan','Sultan dan pembesar'],['Ekonomi','Pelabuhan dan perdagangan'],['Undang-undang','Hukum Kanun Melaka'],['Maritim','Undang-Undang Laut Melaka']],visual:[['POLITIK','Sistem pemerintahan tersusun'],['EKONOMI','Pelabuhan perdagangan'],['UNDANG-UNDANG','Peraturan masyarakat dan pelayaran'],['HUBUNGAN','Jaringan serantau']],sk:'Belum dipadankan dengan kod SK rasmi.',sp:'Masukkan pernyataan SP tepat berdasarkan DSKP KPM selepas dokumen rujukan disahkan.',sources:['Buku teks Sejarah KSSM Tingkatan 2 – semak edisi yang digunakan.','DSKP KSSM Sejarah Tingkatan 2 – perlu pengesahan halaman dan kod.'],questions:[{q:'Apakah faktor geografi yang membantu perkembangan Melaka?',a:['Kedudukan di Selat Melaka','Jauh daripada laluan laut','Tiada hubungan perdagangan'],c:0,why:'Kedudukan di Selat Melaka membantu Melaka menjadi pusat persinggahan perdagangan.'}]},
+ {id:'f3-resistance',level:3,type:'moden',title:'Penentangan Masyarakat Tempatan',sub:'Contoh topik • Tingkatan 3',objective:'Meneliti sebab, tokoh, strategi dan kesan penentangan terhadap kuasa Barat.',full:[['Latar belakang','Perluasan kuasa Barat membawa perubahan terhadap politik, ekonomi dan sosial masyarakat tempatan. Perubahan dasar serta campur tangan dalam pentadbiran mencetuskan tindak balas di beberapa kawasan.'],['Sebab penentangan','Antara faktor yang boleh dikaji ialah kehilangan kuasa pembesar, perubahan sistem cukai, campur tangan dalam adat dan pentadbiran serta tekanan terhadap masyarakat setempat.'],['Tokoh dan konteks','Penentangan berlaku dalam konteks tempatan yang berbeza. Setiap tokoh perlu dikaji berdasarkan lokasi, matlamat, sokongan dan sumber sejarah yang berkaitan.'],['Kemahiran sejarah','Murid perlu membandingkan sumber, membezakan fakta dengan tafsiran dan membuat kesimpulan berdasarkan bukti.']],summary:['Penentangan berkait dengan perubahan kuasa dan dasar penjajah.','Sebab dan bentuk penentangan berbeza mengikut kawasan.','Hujah sejarah perlu disokong bukti sumber.'],mind:[['Punca','Kuasa, cukai, adat dan pentadbiran'],['Tokoh','Dikaji mengikut konteks setempat'],['Tindakan','Bentuk penentangan berbeza'],['Bukti','Sumber primer dan sekunder']],visual:[['PUNCA','Perubahan dasar'],['TINDAK BALAS','Penentangan tempatan'],['BUKTI','Sumber sejarah'],['KESIMPULAN','Tafsiran berasaskan bukti']],sk:'Belum dipadankan dengan kod SK rasmi.',sp:'Masukkan pernyataan SP tepat berdasarkan DSKP KPM selepas dokumen rujukan disahkan.',sources:['Buku teks Sejarah KSSM Tingkatan 3 – semak edisi yang digunakan.','Arkib Negara Malaysia: sumber primer berkaitan tokoh dan peristiwa.'],questions:[{q:'Mengapakah bukti sumber penting ketika mengkaji penentangan?',a:['Untuk menyokong tafsiran dan kesimpulan','Untuk menggantikan semua fakta','Untuk mengelakkan perbandingan'],c:0,why:'Bukti membantu memastikan hujah sejarah berasas dan boleh dinilai.'}]},
+ {id:'f4-nationalism',level:4,type:'moden',title:'Nasionalisme di Negara Kita',sub:'Contoh topik • Tingkatan 4',objective:'Memahami kemunculan kesedaran kebangsaan dan perkembangan gerakan nasionalisme.',full:[['Konsep nasionalisme','Nasionalisme merujuk kepada perasaan cinta akan bangsa dan negara serta kesedaran untuk mempertahankan kepentingan masyarakat. Bentuk dan matlamat gerakan nasionalisme berubah mengikut konteks sejarah.'],['Faktor kemunculan','Perkembangan pendidikan, media cetak, penulisan, pengaruh luar dan perubahan sosial boleh menyumbang kepada kesedaran kebangsaan.'],['Perkembangan gerakan','Gerakan nasionalisme mempunyai pendekatan dan matlamat yang berbeza. Kajian perlu mengambil kira tokoh, organisasi, idea dan keadaan zaman.'],['Menilai sumber','Akhbar, risalah, memoir dan dokumen pentadbiran boleh digunakan untuk meneliti idea serta tindakan tokoh nasionalisme.']],summary:['Nasionalisme berkaitan kesedaran kebangsaan.','Pendidikan dan media membantu penyebaran idea.','Gerakan nasionalisme perlu dikaji melalui tokoh, organisasi dan sumber.'],mind:[['Idea','Kesedaran bangsa dan negara'],['Faktor','Pendidikan, media dan pengaruh luar'],['Pelaku','Tokoh dan organisasi'],['Sumber','Akhbar, risalah dan dokumen']],visual:[['KESedaran','Identiti dan kepentingan bersama'],['PENYEBARAN','Pendidikan dan media'],['GERAKAN','Tokoh dan organisasi'],['MATLAMAT','Perubahan dan pembelaan masyarakat']],sk:'Belum dipadankan dengan kod SK rasmi.',sp:'Masukkan pernyataan SP tepat berdasarkan DSKP KPM selepas dokumen rujukan disahkan.',sources:['Buku teks Sejarah KSSM Tingkatan 4 – semak edisi yang digunakan.','Arkib Negara Malaysia: koleksi akhbar, dokumen dan rekod berkaitan.'],questions:[{q:'Bagaimanakah media cetak membantu perkembangan nasionalisme?',a:['Menyebarkan idea dan kesedaran kepada masyarakat','Menghapuskan semua perbezaan pandangan','Menggantikan peranan pendidikan sepenuhnya'],c:0,why:'Media cetak menjadi saluran penyebaran idea, maklumat dan kritikan.'}]},
+ {id:'f5-sovereignty',level:5,type:'negara',title:'Kedaulatan Negara',sub:'Contoh topik • Tingkatan 5',objective:'Menghuraikan konsep, ciri dan kepentingan kedaulatan dalam konteks negara.',full:[['Konsep kedaulatan','Kedaulatan merujuk kepada kuasa tertinggi sesebuah negara untuk mentadbir urus wilayah dan rakyatnya tanpa dikawal oleh kuasa luar.'],['Ciri negara berdaulat','Perbincangan lazimnya merangkumi pemerintahan, sempadan, perundangan, rakyat dan pengiktirafan hubungan luar. Ciri ini perlu dihuraikan berdasarkan kerangka kurikulum yang digunakan.'],['Kepentingan','Kedaulatan berkait dengan kestabilan politik, keselamatan, kebebasan membuat keputusan dan kesejahteraan rakyat.'],['Tanggungjawab warganegara','Warganegara boleh menyumbang melalui pematuhan undang-undang, tanggungjawab sivik, perpaduan dan penyertaan dalam masyarakat.']],summary:['Kedaulatan ialah kuasa tertinggi negara.','Negara berdaulat mempunyai pemerintahan dan wilayah.','Kedaulatan penting untuk keselamatan, kestabilan dan kebebasan negara.'],mind:[['Konsep','Kuasa tertinggi negara'],['Ciri','Pemerintahan, wilayah, rakyat dan undang-undang'],['Kepentingan','Kestabilan dan keselamatan'],['Tanggungjawab','Sivik, perpaduan dan patuh undang-undang']],visual:[['KEDAULATAN','Kuasa tertinggi'],['ASAS','Rakyat • Wilayah • Pemerintahan'],['KEPENTINGAN','Keselamatan • kestabilan'],['PERANAN','Tanggungjawab warganegara']],sk:'Belum dipadankan dengan kod SK rasmi.',sp:'Masukkan pernyataan SP tepat berdasarkan DSKP KPM selepas dokumen rujukan disahkan.',sources:['Buku teks Sejarah KSSM Tingkatan 5 – semak edisi yang digunakan.','Perlembagaan Persekutuan dan sumber rasmi kerajaan yang berkaitan.'],questions:[{q:'Mengapakah kedaulatan penting kepada sesebuah negara?',a:['Membolehkan negara mentadbir tanpa campur tangan kuasa luar','Menghapuskan keperluan undang-undang','Menafikan hak dan tanggungjawab rakyat'],c:0,why:'Kedaulatan membolehkan negara membuat keputusan dan mentadbir urus sendiri.'}]}
+];
+let current=null;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ const lv=$('level').value,ty=$('type').value,q=$('search').value.toLowerCase().trim();
+ const list=TOPICS.filter(t=>(lv==='all'||String(t.level)===lv)&&(ty==='all'||t.type===ty)&&(!q||(t.title+' '+t.objective+' '+(t.keywords||'')).toLowerCase().includes(q)));
+ $('count').textContent=list.length+' topik dipaparkan';
+ $('topicGrid').innerHTML=list.map(t=>`<article class="card"><div class="icon">🏛️</div><span class="tag">Sejarah • Tingkatan ${t.level}</span><h3>${esc(t.title)}</h3><p>${esc(t.objective)}</p><div class="small muted">${esc(t.sub)}</div><button class="btn" style="margin-top:12px" onclick="openTopic('${t.id}')">Teroka bahan →</button></article>`).join('')||'<div class="panel muted">Tiada topik sepadan. Cuba pilihan carian yang lain.</div>';
+}
+function openTopic(id){
+ current=TOPICS.find(t=>t.id===id);if(!current)return;
+ $('topicDetail').classList.add('active');$('dMeta').textContent='Sejarah • Tingkatan '+current.level;$('dTitle').textContent=current.title;$('dObjective').textContent=current.objective;
+ $('tab-full').innerHTML=`<div class="note"><h3>Nota pembelajaran</h3>${current.full.map(x=>`<h4>${esc(x[0])}</h4><p>${esc(x[1])}</p>`).join('')}</div>`;
+ $('tab-summary').innerHTML='<div class="note"><h3>Ringkasan nota</h3><ul>'+current.summary.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul></div>';
+ $('tab-mind').innerHTML='<div class="note"><h3>Peta minda ringkas</h3><div class="mindmap">'+current.mind.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')+'</div></div>';
+ $('tab-visual').innerHTML='<div class="note"><h3>Infografik konsep</h3><div class="mindmap">'+current.visual.map((x,i)=>`<div><b>${i+1}. ${esc(x[0])}</b>${esc(x[1])}</div>`).join('')+'</div><p class="small muted">Paparan infografik teks; boleh digantikan dengan grafik Canva/imej yang disahkan.</p></div>';
+ $('tab-dskp').innerHTML=`<div class="note"><h3>Pemetaan kurikulum</h3><div class="standard"><b>Standard Kandungan</b><span>${esc(current.sk)}</span></div><div class="standard"><b>Standard Pembelajaran</b><span>${esc(current.sp)}</span></div><div class="notice">Medan ini sengaja ditandakan untuk pengesahan. Jangan gunakan kod SK/SP yang belum disemak daripada DSKP rasmi.</div></div>`;
+ $('tab-sources').innerHTML='<div class="note"><h3>Rujukan untuk disemak</h3><ul>'+current.sources.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul><p class="small muted">Pautan dokumen rasmi dan nombor halaman perlu ditambah selepas fail rujukan sebenar dimasukkan.</p></div>';
+ $('tab-practice').innerHTML='<div class="note"><h3>Latihan kendiri</h3>'+current.questions.map((q,i)=>`<div class="quizq"><b>${i+1}. ${esc(q.q)}</b>${q.a.map((a,j)=>`<button class="option" onclick="answer(this,${i},${j})">${String.fromCharCode(65+j)}. ${esc(a)}</button>`).join('')}<div class="small muted" id="why${i}" aria-live="polite"></div></div>`).join('')+'</div>';
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab==='full'));
+ document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('on',p.id==='tab-full'));
+ $('topicDetail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function answer(btn,qi,choice){
+ const q=current.questions[qi],box=btn.parentElement;
+ box.querySelectorAll('.option').forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct')});
+ if(choice!==q.c)btn.classList.add('wrong');
+ $('why'+qi).textContent=(choice===q.c?'Betul. ':'Belum tepat. ')+q.why;
+}
+function closeTopic(){$('topicDetail').classList.remove('active');current=null}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tabpane').forEach(x=>x.classList.toggle('on',x.id==='tab-'+b.dataset.tab))}));
+['level','type','search'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+render();
+</script>
+</body></html>
